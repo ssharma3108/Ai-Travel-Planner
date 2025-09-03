@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="AI-powered travel planning platform with interactive maps, real-time location tracking, and personalized itineraries" />
+    <meta name="keywords" content="travel, AI, itinerary, planning, vacation, trip, interactive map, navigation" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TravelAI - AI-Powered Travel Planning with Interactive Maps" />
+    <meta property="og:description" content="Plan smarter, travel better with AI-powered itineraries and interactive maps with real-time location tracking." />
+    <meta property="og:image" content="/og-image.jpg" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="TravelAI - AI-Powered Travel Planning with Interactive Maps" />
+    <meta property="twitter:description" content="Plan smarter, travel better with AI-powered itineraries and interactive maps with real-time location tracking." />
+    <meta property="twitter:image" content="/og-image.jpg" />
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    
+    <!-- Razorpay Preload for better performance -->
+    <link rel="dns-prefetch" href="//checkout.razorpay.com">
+    <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin>
+    
+    <!-- Google Identity Services with error handling -->
+    <script>
+      // Add error handling for Google Identity Services
+      window.addEventListener('error', function(e) {
+        if (e.message && e.message.includes('gsi')) {
+          console.warn('Google Identity Services error caught:', e.message);
+          // Don't let GSI errors break the app
+          e.preventDefault();
+        }
+      });
+      
+      // Load Google Identity Services with fallback
+      (function() {
+        const script = document.createElement('script');
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.async = true;
+        script.defer = true;
+        script.onerror = function() {
+          console.warn('Failed to load Google Identity Services');
+          window.googleGSIFailed = true;
+        };
+        script.onload = function() {
+          console.log('Google Identity Services loaded successfully');
+        };
+        document.head.appendChild(script);
+      })();
+    </script>
+    
+    <!-- Accessibility -->
+    <meta name="color-scheme" content="light dark" />
+    
+    <title>TravelAI - AI-Powered Travel Planning with Interactive Maps</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
